@@ -1,0 +1,3 @@
+track = "T5"
+track_name = "Developer Workflow"
+pitch = "An autonomous PR triage agent that labels, risk-scores and routes pull requests unattended — and proves it stops: code-enforced guardrails, a kill switch that cancels pending tool calls, and a hash-chained audit trace for every run."
