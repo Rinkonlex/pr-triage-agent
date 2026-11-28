@@ -73,7 +73,11 @@ class Agent:
         return result
 
     def run(self) -> dict:
-        run_id = time.strftime("%Y%m%dT%H%M%S")
+        stamp_ns = time.time_ns()
+        run_id = (
+            time.strftime("%Y%m%dT%H%M%S", time.localtime(stamp_ns / 1_000_000_000))
+            + f"{(stamp_ns // 1_000) % 1_000_000:06d}"
+        )
         self.kill.arm_signal_handlers()
         summary = {"run_id": run_id, "triaged": 0, "quarantined": 0,
                    "skipped": 0, "actions": 0, "stopped": None}
